@@ -38,3 +38,10 @@
                      "Canon EOS R5 Mark II Supplement.org"
                      "index.org"))))
   (org-publish-all))
+
+(defun pedz/write-mimetype ()
+  "Write the mimetype file for EPUB"
+  (interactive)                         ;for testing purposes
+  (with-temp-buffer
+    (insert "application/epub+zip")
+    (write-region (point-min) (point-max) "mimetype")))

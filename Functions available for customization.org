@@ -40,8 +40,7 @@ detected subject
     there may be other situations as well.
 
   * [[file:svg/icon_af-frame-button.svg]]: AF point selection ::
-    The *AF point selection* function is described in [[AF
-    Selection][AF Selection]].
+    The *AF point selection* function is described in [[AF Selection][AF Selection]].
 
   * [[file:svg/icon_direct_af-point.svg]]: Direct AF point selection ::
     This can only be set on the Multi-controller.  When set this way,
@@ -70,8 +69,8 @@ detected subject
 
   * [[file:svg/icon_switch-af-func.svg]]: Switch to registered AF func. ::
     This function allows a single button to be configured to set up
-    many of the AF settings via the {{{info-button}}}.
-    The settings include:
+    many of the AF settings via the {{{info-button}}}.  The settings
+    include:
     * AF area
     * Whole area tracking Servo AF
     * Subject to detect
@@ -87,70 +86,65 @@ detected subject
 
   * [[file:svg/icon_direct_af-area.svg]]: Direct AF area selection ::
     Each push of the button assigned to this function cycles through
-    the AF areas that are enabled via the
-    call_menu(item="Limit AF areas").
+    the AF areas that are enabled via the call_menu(item="Limit AF
+    areas").
 
   * [[file:svg/icon_Subject_tracking_direct_select.svg]]: Direct select of sub to detect ::
     Each push of the button assigned to this function cycles through
-    the subject types that are enabled via the
-    call_menu(item="Limit subject to detect").  [fn:: The
-    call_menu(item="AF area") can not have a lock icon because
-    these areas disable call_menu(item="Subject to detect").]
-    ????
+    the subject types that are enabled via the call_menu(item="Limit
+    subject to detect").  [fn:: The call_menu(item="AF area") can not
+    have a lock icon because these areas disable
+    call_menu(item="Subject to detect").]  ????
 
   * [[file:svg/icon_oneshot-servo.svg]]: One-Shot AF *[[file:svg/icon_arrows-left-right.svg]] Servo AF ::
-    The call_menu(item="AF operation") cycles from One-Shot AF
-    to Servo AF with each push of the button assigned to this
+    The call_menu(item="AF operation") cycles from One-Shot AF to
+    Servo AF with each push of the button assigned to this
     function. {{{include-if(R5MkII, {{{ai-focus-button}}})}}}
 
   * [[file:svg/icon_Metering_Afstart_GAZEconfirm.svg]]: Moving AF pt, meter., AF by eye ctrl ::
     One of the four options shutter button half press is able to do.
-    call_menu(item="Eye control") must be on.  When the shutter
-    button is half pressed, AE metering and AF with eye control are
-    both started and continue until the button is either released or
-    fully depressed which takes a photo.  If the button is released,
-    AE continues for another eight seconds but AF stops.  The AF area
-    is moved to where the eye control is at the moment the shutter
-    button is half pressed.  Keeping it half pressed does not allow
-    the AF area to move around with the eye.  When Eye control is off,
-    this setting appears to work the same as Metering and AF start.
+    call_menu(item="Eye control") must be on.  When the shutter button
+    is half pressed, AE metering and AF with eye control are both
+    started and continue until the button is either released or fully
+    depressed which takes a photo.  If the button is released, AE
+    continues for another eight seconds but AF stops.  The AF area is
+    moved to where the eye control is at the moment the shutter button
+    is half pressed.  Keeping it half pressed does not allow the AF
+    area to move around with the eye.  When Eye control is off, this
+    setting appears to work the same as Metering and AF start.
 
   * [[file:svg/icon_Nac2_confirm.svg]]: Move AF point by eye control ::
-    call_menu(item="Eye control") must be on.  At the moment
-    the button is pressed, the AF area is moved to where the eye
-    control pointer is.  Neither AF nor AE are started.
+    call_menu(item="Eye control") must be on.  At the moment the
+    button is pressed, the AF area is moved to where the eye control
+    pointer is.  Neither AF nor AE are started.
 
   * [[file:svg/icon_Nac2_confirm_and_AF.svg]]: Moving AF point, start AF by eye ctrl ::
-    call_menu(item="Eye control") must be on.  At the moment
-    the button is pressed, the AF area is moved to where the eye
-    control pointer is.  Both AE and AF are started and continue while
-    the button is held down.  AE continues for eight seconds after the
+    call_menu(item="Eye control") must be on.  At the moment the
+    button is pressed, the AF area is moved to where the eye control
+    pointer is.  Both AE and AF are started and continue while the
+    button is held down.  AE continues for eight seconds after the
     button is released.
 
   * [[file:svg/icon_Nac2_function.svg]]: Eye control ::
     Eye control is toggled on and off with each push of the button.
-    This is the same setting as the
-    call_menu(item="Eye control").
+    This is the same setting as the call_menu(item="Eye control").
 
   * [[file:svg/icon_Tracking_select_afon.svg]]: AF on detected subject ::
-    {{{when-pressed}}},
-    call_menu(item="AF area") is temporarily set to
-    {{{menu-setting(Whole area AF)}}} and the auto focus system is
+    {{{when-pressed}}}, call_menu(item="AF area") is temporarily set
+    to {{{menu-setting(Whole area AF)}}} and the auto focus system is
     engaged.
 
   * [[file:svg/icon_eyes_af.svg]]: Eye Detection AF ::
-    {{{when-pressed}}},
-    call_menu(item="AF area") is temporarily set to
-    {{{menu-setting(Whole area AF)}}},
-    call_menu(item="Eye detection") is enabled.  It isn't clear if
+    {{{when-pressed}}}, call_menu(item="AF area") is temporarily set
+    to {{{menu-setting(Whole area AF)}}}, call_menu(item="Eye
+    detection") is enabled.  It isn't clear if
     {{{menu-setting(Auto)}}}, {{{menu-setting(Right Eye)}}}, or
     {{{menu-setting(Left Eye)}}} is selected.  And the auto focus
     system is engaged.
 
   * [[file:svg/icon_Eye_detection_direct_select.svg]]: Eye detection ::
     Each push of this button cycles through the Off, Auto, L Eye, and
-    R Eye options enabled in the call_menu(item="L/R eye
-    detection").
+    R Eye options enabled in the call_menu(item="L/R eye detection").
 
   * [[file:svg/icon_Subject_spot_detection.svg]]: Spot detection ::
     Cycles ~Spot detection~ off and on with each push of the button
@@ -177,24 +171,23 @@ detected subject
 
   * [[file:svg/icon_Af_mf_switch.svg]]: Focus mode ::
     I don't have a lens to test this with but I presume that it mimics
-    call_menu(item="Focus mode") with each push of the button
-    assigned to this function cycling between manual focus and auto
-    focus modes.
+    call_menu(item="Focus mode") with each push of the button assigned
+    to this function cycling between manual focus and auto focus
+    modes.
 
   * [[file:svg/icon_mf-peaking-set.svg]]: Peaking ::
     When the camera is set to manual focus, [fn:manual-focus: The
     camera is put into manual focus mode via the MF/AF switch on the
-    lens or call_menu(item="Focus mode")] then the
-    call_menu(item="MF peaking settings") has an affect.
-    {{{when-pressed}}}, it will toggle the top sub-option, ~Peaking~,
-    of that menu {{{menu-setting(On)}}} and {{{menu-setting(Off)}}}.
+    lens or call_menu(item="Focus mode")] then the call_menu(item="MF
+    peaking settings") has an affect.  {{{when-pressed}}}, it will
+    toggle the top sub-option, ~Peaking~, of that menu
+    {{{menu-setting(On)}}} and {{{menu-setting(Off)}}}.
 
   * [[file:svg/icon_focus-guide.svg]]: Focus guide ::
     When the camera is set to manual focus,[fn:manual-focus] then the
-    call_menu(item="Focus guide") has an effect.  A button
-    assigned to this function will turn that setting
-    {{{menu-setting(On)}}} and {{{menu-setting(Off)}}} with each push
-    of the button.
+    call_menu(item="Focus guide") has an effect.  A button assigned to
+    this function will turn that setting {{{menu-setting(On)}}} and
+    {{{menu-setting(Off)}}} with each push of the button.
 
   * [[file:svg/icon_Focus_preset_register.svg]]: Register focus preset ::
     The manual has a good description of this function along with
@@ -271,24 +264,22 @@ detected subject
     later.
 
   * [[file:svg/icon_AE_lock_OFF.svg]]: Release AE Lock ::
-    {{{when-pressed}}} and released,
-    any exposure lock is released.
+    {{{when-pressed}}} and released, any exposure lock is released.
 
   * [[file:svg/icon_func-exp.svg]]: Expo comp (hold btn, turn *[[file:svg/icon_dial_bk.svg]]) ::
     In P, Tv, Av, and M shooting modes, holding a button assigned to
-    this function down enables the {{{main-dial}}} to adjust the exposure
-    compensation.  In Fv mode however, even after releasing the
-    button, the main dial continues to adjust the exposure
+    this function down enables the {{{main-dial}}} to adjust the
+    exposure compensation.  In Fv mode however, even after releasing
+    the button, the main dial continues to adjust the exposure
     compensation until the call_menu(item="Metering timer") expires.
 
   * [[file:svg/icon_iso.svg]]: ISO speed ::
-    {{{when-pressed}}} and released, a
-    display showing the ISO and any of the dials will adjust the
-    value.
+    {{{when-pressed}}} and released, a display showing the ISO and any
+    of the dials will adjust the value.
 
   * [[file:svg/icon_func-set-iso.svg]]: Set ISO speed(hold btn,turn*[[file:svg/icon_dial_bk.svg]]) ::
-    {{{when-pressed}}} and held, the
-    {{{main-dial}}} is used to adjust the ISO.
+    {{{when-pressed}}} and held, the {{{main-dial}}} is used to adjust
+    the ISO.
 
   * [[file:svg/icon_flash.svg]]: Flash firing ::
     Sorry... I don't want to muck about with flash right now.  Maybe
@@ -299,10 +290,11 @@ detected subject
     later.
 
   * [[file:svg/icon_image-size.svg]]: Image size selection ::
-    Not documented [fn:none: Many functions, like this one, I have no interest in.  For me, I pick
-    to record in RAW or CRAW and quickly changing image sizes seems
-    like an absurd waste of a button.  If you really would like these
-    documented, please make a request.  I may get to them eventually anyway.]
+    Not documented [fn:none: Many functions, like this one, I have no
+    interest in.  For me, I pick to record in RAW or CRAW and quickly
+    changing image sizes seems like an absurd waste of a button.  If
+    you really would like these documented, please make a request.  I
+    may get to them eventually anyway.]
 
   * [[file:svg/icon_one-touch-img-quality.svg]]: One-touch image quality setting ::
     Not documented [fn:none]
@@ -326,21 +318,20 @@ detected subject
     selection in the set just described is chosen.
 
   * [[file:svg/icon_raw-auto-light-opt.svg]]: Auto Lighting Optimizer ::
-    {{{when-pressed}}}, a horizontal
-    menu is displayed and matches the function of the
-    call_menu(item="Auto Lighting Optimizer") with the
+    {{{when-pressed}}}, a horizontal menu is displayed and matches the
+    function of the call_menu(item="Auto Lighting Optimizer") with the
     {{{info-button}}} enabling or disabling the optimizer from working
     with the *[M]* and *[BULB]* shooting modes.  Any dial can be used
     to select between the different optimizer options.
 
   * [[file:svg/icon_wb.svg]]: White balance selection ::
-    {{{when-pressed}}}, a horizontal
-    menu appears with the various preset values of white balance such
-    as cloudy, sunny, etc.  Any of the dials can be used to select the
-    desired setting.  The {{{info-button}}} can be pressed which
-    presents an X-Y view of the white balance where the setting can be
-    moved by the Multi-Controller.  The {{{main-dial}}} can be used to set
-    the white balance bracketing.
+    {{{when-pressed}}}, a horizontal menu appears with the various
+    preset values of white balance such as cloudy, sunny, etc.  Any of
+    the dials can be used to select the desired setting.  The
+    {{{info-button}}} can be pressed which presents an X-Y view of the
+    white balance where the setting can be moved by the
+    Multi-Controller.  The {{{main-dial}}} can be used to set the
+    white balance bracketing.
 
   * [[file:svg/icon_color_temp_change.svg]]: Switch color temperature ::
     While assigning this function to a button, the {{{info-button}}}
@@ -377,9 +368,8 @@ detected subject
     change its value.
 
   * [[file:svg/icon_record-func-card-sel.svg]]: Record func+card/folder sel. ::
-    {{{when-pressed}}}, a menu
-    identical to the call_menu(item="Record func+card/folder sel.") is
-    presented with the same functionality.
+    {{{when-pressed}}}, a menu identical to the call_menu(item="Record
+    func+card/folder sel.") is presented with the same functionality.
 
   * [[file:svg/icon_False_Color.svg]]: False color ::
     Only available for Movie Shooting.  With each push of a button
@@ -387,9 +377,9 @@ detected subject
     of the call_menu(item="False color set.") is toggled on and off.
 
   * [[file:svg/icon_zebra_select.svg]]: Zebra ::
-    Only available for Movie Shooting.    With each push of a button
-    assigned to this function is pressed, the ~Zebra~ sub-option
-    of the call_menu(item="False color set.") is toggled on and off.
+    Only available for Movie Shooting.  With each push of a button
+    assigned to this function is pressed, the ~Zebra~ sub-option of
+    the call_menu(item="False color set.") is toggled on and off.
 
   * [[file:svg/icon_mov.svg]]: Movie recording ::
     Only available for Still Photo Shooting.  This is the default
@@ -500,10 +490,10 @@ detected subject
   :end:
 
   * [[file:svg/icon_func-brightness.svg]]: Maximize screen brightness (temp) ::
-    {{{when-pressed}}} (and released),
-    the back LCD screen will go to maximum brightness.  A subsequent
-    push will restore the screen's brightness to it regular setting.
-    No change to the EVF that I can see.
+    {{{when-pressed}}} (and released), the back LCD screen will go to
+    maximum brightness.  A subsequent push will restore the screen's
+    brightness to it regular setting.  No change to the EVF that I can
+    see.
 
   * [[file:svg/icon_power_off.svg]]: Power off ::
     {{{when-pressed}}}, the camera goes to sleep however the shutter
@@ -534,11 +524,12 @@ detected subject
     information.
 
   * [[file:svg/icon_panel-illum.svg]]: LCD panel illumination ::
-    {{{when-pressed}}}, the illumination of the top LCD panel is turned on and
-    then off with a subsequent push.
+    {{{when-pressed}}}, the illumination of the top LCD panel is
+    turned on and then off with a subsequent push.
 
   * [[file:svg/icon_btn-panel-illum-info2.svg]]: LCD panel info switching ::
-    {{{when-pressed}}}, the information displayed on the top LCD panel cycled.
+    {{{when-pressed}}}, the information displayed on the top LCD panel
+    cycled.
 
 
   * [[file:svg/icon_mode.svg]]: Shooting mode settings ::

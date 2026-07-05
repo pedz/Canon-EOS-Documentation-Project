@@ -1,5 +1,7 @@
-
+#+MACRO: af-macro-1 Meter. + {{{movie-menu-icon}}} Servo AF
 * AF Focusing                                                         :always:
+
+** Still Photo Shooting
 
 The [[https://www.youtube.com/@PointsInFocus][Points In Focus]] YouTube Channel has a very good video about the
 auto focus engine in [[https://youtu.be/zMyOXdZZC94?si=urCW1KLN2jWfwnhf][Selecting a Subject for Tracking with Servo AF -
@@ -48,7 +50,7 @@ that the camera does not appear to be 100% consistent.  I will try to
 describe what happens the majority of the time but as the video points
 out, "Your Mileage May Vary".
 
-** When an AF area with the lock icon is selected
+*** When an AF area with the lock icon is selected
 
 The simple cases.  If the call_menu(item="AF area") is set to
 one of the options with the lock icon, the
@@ -59,7 +61,7 @@ has no effect.  Thus, if you want the camera to focus strictly to what
 is under the focus area, pick one of these areas and you don't need to
 worry about three of the other settings -- they are off.
 
-** When an AF area without the lock icon is selected
+*** When an AF area without the lock icon is selected
 
 {{{menu-setting(Spot AF)}}} without the lock icon is selected for this
 example.  I will refer to it as the "focus area".  With the
@@ -131,7 +133,7 @@ pressed, then the box drawn with double lines appears.  Again, panning
 the camera while in this state moves the double lined box with the
 pan.
 
-** When AF Area is selected
+*** When AF Area is selected
 
 When the AF area is set to "AF area" and the
 call_menu(item="Whole area tracking Servo AF") item is turned
@@ -177,7 +179,7 @@ little inconsistent here.  Also, this behavior appears to be like this
 rather the camera is woken up from a fresh sleep or if it is during
 the metering timer.
 
-** What about Subject to Detect?
+*** What about Subject to Detect?
 
 It appears as if the call_menu(item="Subject to detect")
 setting is more or less orthogonal to all of the above.  I believe it
@@ -188,3 +190,24 @@ focus on.  With a call_menu(item="Subject to detect") set,
 priority is given to what that subject is with the
 {{{menu-setting(Auto)}}} setting simply meaning that one of the other
 three topics needs to be picked -- which ever is predominant.
+
+** Movie Shooting
+
+The call_menu(item="Shutter btn function for movie") has three
+options; the first two are of interest here.[fn:: Note that this menu
+item does not appear when the photo/movie switch is set to “Still
+Photo Shooting”] The first option is
+{{{menu-setting(Meter.+)}}}[[file:svg/icon_mov.svg]] {{{menu-setting(Servo
+AF)}}}; the second item is {{{menu-setting(Meter.+One-Shot AF)}}}.
+The first does the slow pull whose speed can be set in the
+call_menu(item="Movie Servo AF speed") while the second does the focus
+the same as in Photo shooting One-Shot.
+
+The only auto focus function that can be assigned to a button it seems
+for movies is “Metering and AF Start” but note that it does not have
+the “Detail” flexibility that still photo shooting has.  And, it seems
+to snap the focus.
+
+Probably the most versatile is to set the shutter button for the slow
+movie “pull focus” mode and if quicker focus is desired, hit the AF-ON
+button (by default).

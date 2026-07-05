@@ -154,3 +154,18 @@ screens.
 
 This implies that "Canon EOS R1 Menu.org" and "Canon EOS R5 Mark II
 Menu.org" are no longer needed.
+
+* I guess I'm going to make EPUB files for the Suppliments
+:LOGBOOK:
+CLOCK: [2026-06-25 Thu 16:08]--[2026-06-25 Thu 16:42] =>  0:34
+:END:
+I'll try and log the changes here as I make them.
+  1. wrote pedz/write-mimetype
+  2. For the opf file I will need:
+     * A unique "publisher" id
+     * The title of the work
+     * The author
+     * The language
+     * The date modified (published)
+     * The cover image if any
+     * The list of CSS files if any
