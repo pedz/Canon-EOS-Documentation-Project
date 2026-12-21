@@ -1,0 +1,244 @@
+* Canon EXIF Data                                                   :always:
+
+Below are various EXIF tags that I have explored.  Most of these was
+done with the R1 with firmware 1.3.2 and [[https://exiftool.org][exiftool]] 13.65 around
+December of 2026.
+
+** CanonCustom:UsableShootingModes
+
+The CanonCustom:UsableShootingModes appears to be a bit field.  I'll
+call the LSB bit 1 and the MSB bit 9.  A check mark in the Shooting
+tab 1 "Restrict shooting modes" for a particular mode results in the
+indicated bit being set:
+
+| Bit | Mode |
+|-----+------|
+|   1 | P    |
+|   2 | Tv   |
+|   3 | Av   |
+|   4 | M    |
+|   5 | Bulb |
+|   6 | C1   |
+|   7 | C2   |
+|   8 | C3   |
+|   9 | Fv   |
+
+** CanonCustom:CustomControls
+
+Currently on the R1, the output of CanonCustom:CustomControls is a
+list (or an array) of 114 numbers.  Each element in the array appears
+to specify what a particular button, dial, or what I will call a
+"sub-function" does.  For example, if a button is programmed for the
+"Dial function", then array elements 99-103 specify what the top row
+of settings do.  It appears as if the bottom row of settings is not in
+the Exif data.  I believe the R7 implemented only the top row so it
+appears as if the Exif data was not updated with the more recent
+cameras and updates.
+
+When the movie recording / still image recording switch is set to
+still images, then the array elements describe how the buttons, dials,
+and functions are set during still image capture and if it is set to
+movie, then they describe how they are set during movie recording. The
+MP4 and CRM files have this Exif setting.
+
+The "Metering and AF start" function that can be assigned to a button
+has 11 items each with a check box on the left and then options on the
+right such as Spot detection On or Off.  I can not find any changes to
+the Exif data when fiddling with these options and values.
+
+I can not find any Exif data that tells me that I am shooting in C1-C3
+"modes".
+
+Also, the "Customized controls when playback" do not seem to be in the
+Exif data.
+
+*** Position in array means:
+| Position | Meaning                                               |
+|----------+-------------------------------------------------------|
+|        1 | shutter button                                        |
+|        3 | AF-ON button half press (R1)                          |
+|        9 | AE Lock button                                        |
+|       13 | Shutter speed setting in M mode                       |
+|       14 | Aperture setting in M mode                            |
+|       15 | DOF preview button                                    |
+|       17 | Lens function button                                  |
+|       19 | Multi-function button                                 |
+|       21 | Multi-function 2 button                               |
+|       23 | Set button                                            |
+|       25 | Main Dial                                             |
+|       27 | Quick Control Dial 1                                  |
+|       29 | Quick Control Dial 2                                  |
+|       31 | Multi-controllers                                     |
+|       43 | movie button                                          |
+|       49 | AF point button                                       |
+|       53 | MODE button                                           |
+|       55 | LCD panel illum button                                |
+|       57 | Control Ring                                          |
+|       84 | Change shutter speed                                  |
+|       85 | Change aperture value                                 |
+|       86 | Change shutter speed (while holding metering button)  |
+|       87 | Change aperture value (while holding metering button) |
+|       88 | Exposure compensation (while holding metering button) |
+|       89 | Set ISO speed (while holding metering button)         |
+|       91 | Set ISO speed                                         |
+|       92 | Exposure compensation                                 |
+|       99 | part of Dial function settings top leftmost           |
+|      100 | part of Dial function settings                        |
+|      101 | part of Dial function settings                        |
+|      102 | part of Dial function settings                        |
+|      103 | part of Dial function settings top rightmost          |
+|      105 | Smart Controller                                      |
+|      109 | Speedlite menu direct button                          |
+|      111 | AF-ON button full press (R1)                          |
+|      113 | multi-function 3 button                               |
+
+
+*** Dial function settings
+
+When a button is set to *Dial function settings* (which is the default
+for the /Multi-function button/), the values at positions 99 through
+103 (what I've called *part of Dial function settings top leftmost*
+through *part of Dial function settings top rightmost*) will have the
+following meaning:
+
+| Value | Meaning               |
+|-------+-----------------------|
+|     0 | Off                   |
+|     1 | ISO speed             |
+|     2 | Drive mode            |
+|     3 | AF operation          |
+|     4 | White balance         |
+|     5 | Flash exp. comp       |
+|     6 | Exposure compensation |
+|     7 | AF area               |
+|     8 | Metering mode         |
+|    10 | Picture Style         |
+
+
+*** Button Function number and meaning:
+
+| Value in array | Meaning                                                        |
+|----------------+----------------------------------------------------------------|
+|              0 | AE lock (hold)                                                 |
+|              1 | AE lock (while button pressed)                                 |
+|              2 | AE lock                                                        |
+|              3 | AE lock/FE lock                                                |
+|              4 | AF stop                                                        |
+|              5 | Direct AF point selection                                      |
+|              7 | Set AF point to center                                         |
+|              8 | FE lock                                                        |
+|             10 | ISO speed                                                      |
+|             11 | Set ISO speed(hold btn,turn main dial)                         |
+|             15 | Switch to Custom shooting mode                                 |
+|             16 | Image size selection                                           |
+|             17 | Register/recall shooting func                                  |
+|             18 | Depth-of-field preview                                         |
+|             19 | Metering and AF start                                          |
+|             20 | Metering start                                                 |
+|             23 | Movie recording                                                |
+|             24 | Switch to registered AF func.                                  |
+|             25 | Switch to registered AF point                                  |
+|             26 | Picture Style                                                  |
+|             28 | White balance selection                                        |
+|             29 | No function (disabled) / Off                                   |
+|             30 | Menu display                                                   |
+|             32 | One-touch image quality setting                                |
+|             33 | One-touch image quality (hold)                                 |
+|             34 | Image replay                                                   |
+|             35 | Magnify/Reduce button                                          |
+|             36 | Record func+card/folder sel.                                   |
+|             37 | Quick Control screen                                           |
+|             40 | Maximize screen brightness (temp)                              |
+|             41 | AE lock, AF stop                                               |
+|             42 | Direct AF area selection                                       |
+|             44 | Cycle between the set functions                                |
+|             45 | Unlock while button pressed                                    |
+|             46 | Expo comp (hold btn, turn main dial)                           |
+|             47 | Flash function settings                                        |
+|             49 | Switch between crop/aspect                                     |
+|             50 | Pause Movie Servo AF                                           |
+|             52 | Screen off                                                     |
+|             53 | Dial function settings                                         |
+|             54 | Shooting mode settings                                         |
+|             55 | Info button                                                    |
+|             56 | Erase button                                                   |
+|             63 | Auto Lighting Optimizer                                        |
+|             64 | Drive mode                                                     |
+|             67 | Cropping/aspect ratio                                          |
+|             68 | Touch Shutter                                                  |
+|             69 | Peaking                                                        |
+|             70 | Switch between VF/screen                                       |
+|             71 | Focus mode                                                     |
+|             72 | One-Shot AF <-> Servo AF                                       |
+|             75 | Reset Tv/Av/Exp. Comp./ISO in Fv mode                          |
+|             76 | Reset selected item in Fv mode                                 |
+|             77 | Short press: LCD illumination - Long press: LCD info switching |
+|             78 | Short press: LCD info switching - Long press: LCD illumination |
+|             79 | LCD panel illumination                                         |
+|             80 | LCD panel info switching                                       |
+|             81 | Eye detection                                                  |
+|             82 | Focus guide                                                    |
+|             83 | Communication function                                         |
+|             90 | AF point selection                                             |
+|             96 | Create folder                                                  |
+|            117 | Flash firing                                                   |
+|            121 | Playback button                                                |
+|            122 | Select AF area                                                 |
+|            123 | While balance selection                                        |
+|            124 | Select color temperature                                       |
+|            125 | Picture Style                                                  |
+|            126 | Direct AF point selection                                      |
+|            127 | Flash exposure comp./output (while holding metering button)    |
+|            128 | Select AF area (while holding metering button)                 |
+|            129 | While balance selection (while holding metering button)        |
+|            130 | Select color temperature (while holding metering button)       |
+|            131 | Picture Style (while holding metering button)                  |
+|            132 | Cinema zoom (to tele)                                          |
+|            133 | Cinema zoom (to wide)                                          |
+|            134 | Magnify images during playback                                 |
+|            135 | Eye Detection AF                                               |
+|            136 | Zebra                                                          |
+|            138 | Move AF point by eye control                                   |
+|            139 | Moving AF point, start AF by eye ctrl                          |
+|            140 | Eye control                                                    |
+|            142 | Rating button                                                  |
+|            144 | Switch focus/control ring                                      |
+|            145 | Silent shutter function                                        |
+|            146 | Start/stop whole area AF tracking                              |
+|            147 | OVF sim. view assist                                           |
+|            148 | Power off                                                      |
+|            149 | Release AE Lock                                                |
+|            150 | Direct AF pt sel (during meter)                                |
+|            155 | Moving AF pt, meter., AF by eye ctrl                           |
+|            157 | Manual HF anti-flicker shoot(Tv)                               |
+|            158 | Display frame rate set.                                        |
+|            159 | Standby: Low res.                                              |
+|            160 | Direct select of sub to detect                                 |
+|            161 | Spot detection                                                 |
+|            162 | Movie self-timer                                               |
+|            163 | WB correction                                                  |
+|            163 | WB Shift/Bkt.                                                  |
+|            164 | Subj. detect. AF                                               |
+|            165 | AF on detected subject                                         |
+|            166 | Pre-recording                                                  |
+|            167 | False color                                                    |
+|            168 | Quick flash group control                                      |
+|            178 | Register focus preset                                          |
+|            179 | Recall focus preset                                            |
+|            180 | Action Priority                                                |
+|            181 | Switch ES cont. shooting modes                                 |
+|            182 | Register people priority                                       |
+|            183 | Recom. Tv for HF anti-flicker shoot                            |
+|            184 | Custom Picture                                                 |
+|            203 | Audio Status                                                   |
+|            206 | Airplane mode                                                  |
+|            207 | Switch color temperature                                       |
+|            208 | Pre-cont. shooting                                             |
+|            209 | EOS Multi Remote group: All                                    |
+|            210 | EOS Multi Remote group: None                                   |
+|            211 | EOS Multi Remote group: 1                                      |
+|            212 | EOS Multi Remote group: 2                                      |
+|            213 | EOS Multi Remote group: 3                                      |
+|            214 | EOS Multi Remote group: 4                                      |
+|            215 | EOS Multi Remote group: 5                                      |
+
